@@ -1,0 +1,41 @@
+name: Weekly pricing snapshot
+
+on:
+  schedule:
+    - cron: '17 2 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: registrar-pricing-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch and normalize registrar pricing snapshot
+        run: python3 scripts/snapshot.py
+
+      - name: Commit and push updated snapshots
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            verified_date="$(python3 -c "import json; print(json.load(open('latest.json'))['verifiedDate'])")"
+            git config user.name "qizheng"
+            git config user.email "21155771+jiangqizheng@users.noreply.github.com"
+            git add latest.json latest.csv snapshots/
+            git commit -m "chore: snapshot registrar pricing (${verified_date})"
+            git push
+          else
+            echo "No changes to commit."
+          fi
