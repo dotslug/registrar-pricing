@@ -11,16 +11,16 @@ Neutral USD domain pricing across 30 curated TLDs and 7 registrars — Cloudflar
 
 ## Snapshot highlights (`2026-12-09`)
 
-199 rows covering 30 TLDs across 7 registrars (`verifiedDate: 2026-12-09`, `currency: USD`, `zeroAffiliate: true`):
+201 rows covering 30 TLDs across 7 registrars (`verifiedDate: 2026-12-09`, `currency: USD`, `zeroAffiliate: true`):
 
 | TLD | Lowest 3-year total | Renewal (lowest 3-yr) | Highest 3-year total | Renewal (highest 3-yr) |
 |---|---|---|---|---|
-| `.com` | Spaceship — `$29.44` | `$10.18` | GoDaddy — `$57.97` | `$22.99` |
-| `.ai` | Cloudflare — `$234.00` | `$78.00` | GoDaddy — `$419.97` | `$159.99` |
-| `.io` | Spaceship — `$124.94` | `$48.98` | GoDaddy — `$229.97` | `$89.99` |
-| `.dev` | Cloudflare — `$30.54` | `$10.18` | GoDaddy — `$64.37` | `$24.19` |
-| `.app` | Porkbun — `$38.61` | `$14.93` | GoDaddy — `$71.97` | `$27.99` |
-| `.sh` | Spaceship — `$119.94` | `$44.98` | GoDaddy — `$199.97` | `$69.99` |
+| `.com` | Spaceship — `$30.84` | `$10.88` | GoDaddy — `$57.97` | `$22.99` |
+| `.ai` | Cloudflare — `$240.00` | `$80.00` | GoDaddy — `$419.97` | `$159.99` |
+| `.io` | Spaceship — `$130.48` | `$51.75` | GoDaddy — `$229.97` | `$89.99` |
+| `.dev` | Spaceship — `$32.08` | `$12.62` | GoDaddy — `$64.37` | `$24.19` |
+| `.app` | Cloudflare — `$36.60` | `$14.20` | GoDaddy — `$71.97` | `$27.99` |
+| `.sh` | Spaceship — `$121.94` | `$45.98` | GoDaddy — `$199.97` | `$69.99` |
 
 ## Files
 
@@ -90,8 +90,8 @@ for r in sorted(rows, key=lambda x: float(x["three_year_total_usd"])):
 
 **Dotslug 注册商域名价格公开数据集**汇总 30 个主流后缀（TLD）在 7 家主流注册商（Cloudflare 批发成本价、Porkbun、Spaceship、Dynadot、Namecheap、Name.com、GoDaddy）的首年注册价、年度续费价与三年总持有成本（USD），全站零返佣链接，数据按中立口径维护并每周一自动比对快照入库。
 
-- 在线对比页：<https://dotslug.com/zh/compare/cloudflare-vs-porkbun-vs-spaceship>
-- 主页与工具：<https://dotslug.com/zh>
+- 在线对比页：<https://dotslug.com/compare/cloudflare-vs-porkbun-vs-spaceship>
+- 主页与工具：<https://dotslug.com>
 
 ## License and attribution
 
